@@ -8,6 +8,7 @@ import { ensureSeeded } from './db';
 import './styleguide/dist/fonts.css';
 import './styleguide/dist/tokens.css';
 import './styleguide/dist/typography.css';
+import './styleguide/dist/layout.css';
 import './styleguide/dist/komponenten.css';
 import './styleguide/dist/icons.css';
 import './styleguide/dist/elemente.css';

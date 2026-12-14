@@ -32,7 +32,7 @@ export const db = new KochbuchDB();
  * Dann werden auf allen Geräten die mitgelieferten Rezepte aktualisiert –
  * außer solche, die selbst bearbeitet oder gelöscht wurden.
  */
-const SEED_VERSION = 3;
+const SEED_VERSION = 4;
 /** Mitgelieferte Rezepte, die aus dem Kochbuch entfernt wurden */
 const REMOVED_SEEDS = ['klassische-sandwiches'];
 const SEED_IDS = new Set((seed as Recipe[]).map((r) => r.id));
@@ -136,7 +136,7 @@ export async function exportAll(): Promise<string> {
 
 export async function importAll(json: string) {
   const data = JSON.parse(json);
-  if (data.app !== 'kochbuch') throw new Error('Keine Kochbuch-Sicherung');
+  if (data.app !== 'kochbuch') throw new Error('Keine Sicherung von the cookbook');
   const recipes: Recipe[] = await Promise.all(
     data.recipes.map(async (r: Recipe & { imageData?: string }) => {
       const { imageData, ...rest } = r;

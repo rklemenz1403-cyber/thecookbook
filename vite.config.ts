@@ -10,8 +10,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
-        name: 'Kochbuch',
-        short_name: 'Kochbuch',
+        name: 'the cookbook',
+        short_name: 'the cookbook',
         description: 'Rezepte, Wochenplan und Einkaufsliste',
         lang: 'de',
         start_url: './',

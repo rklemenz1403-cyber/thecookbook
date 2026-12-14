@@ -10,10 +10,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = resolve(process.env.STYLEGUIDE ?? join(root, '..', '40_StyleGuide'));
 const out = join(root, 'src', 'styleguide');
 
-const CSS = ['fonts.css', 'tokens.css', 'typography.css', 'komponenten.css', 'icons.css'];
+const CSS = ['fonts.css', 'tokens.css', 'typography.css', 'layout.css', 'komponenten.css', 'icons.css'];
 const DIRS = ['assets/fonts', 'assets/formen', 'assets/icons'];
 // Nur die Elemente, die das Kochbuch zeigt (alle 55 wären ca. 8 MB)
-const ELEMENTE = ['steine-klein', 'steine-turm', 'bogen-schwung'];
+const ELEMENTE = ['steine-turm', 'steine-mond'];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'dist'), { recursive: true });

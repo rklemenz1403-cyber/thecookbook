@@ -68,7 +68,7 @@ export default function PlanView() {
     const w = normalizeText(sideQuery);
     return recipes
       .filter((r) => !w || normalizeText(r.title + ' ' + categoryOf(r) + ' ' + r.tags.join(' ')).includes(w))
-      .sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite) || a.title.localeCompare(b.title, 'de'));
+      .sort((a, b) => a.title.localeCompare(b.title, 'de'));
   }, [recipes, sideQuery]);
 
   const count = entries.filter((e) => e.recipeId).length;
@@ -140,7 +140,6 @@ export default function PlanView() {
               >
                 <RecipeThumb recipe={r} className="thumb" />
                 <span>{r.title}</span>
-                {r.favorite && <Icon name="heart" size={12} filled />}
               </div>
             ))}
           </div>
@@ -211,7 +210,7 @@ function Picker({ date, recipes, onClose }: { date: string; recipes: Recipe[]; o
         const hay = normalizeText(r.title + ' ' + categoryOf(r) + ' ' + r.tags.join(' ') + ' ' + r.ingredients.map((i) => i.name).join(' '));
         return w.every((x) => hay.includes(x));
       })
-      .sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite) || a.title.localeCompare(b.title, 'de'));
+      .sort((a, b) => a.title.localeCompare(b.title, 'de'));
   }, [recipes, q]);
   const d = fromIso(date);
   const label = `${WEEKDAYS[(d.getDay() + 6) % 7]}, ${fmtDay(date)}`;
@@ -232,7 +231,6 @@ function Picker({ date, recipes, onClose }: { date: string; recipes: Recipe[]; o
           <button key={r.id} className="pick-item" onClick={() => add(r)}>
             <RecipeThumb recipe={r} className="thumb" />
             <span>{r.title}</span>
-            {r.favorite && <Icon name="heart" size={12} filled />}
           </button>
         ))}
         {!list.length && <p className="muted">Nichts gefunden.</p>}

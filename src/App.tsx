@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useRoute } from './components';
+import { ChefMark, useRoute } from './components';
 import ImportView from './views/ImportView';
 import PlanView from './views/PlanView';
 import RecipeDetail from './views/RecipeDetail';
@@ -72,7 +72,7 @@ export default function App() {
         <div className="nav-bar">
           <a className="nav-brand" href="#/">
             <ChefMark />
-            Kochbuch
+            the cookbook
           </a>
           <nav className="nav-links" aria-label="Bereiche">{links}</nav>
           <span className="nav-current" aria-hidden="true">{TABS.find((t) => t.path === active)?.label}</span>
@@ -91,7 +91,7 @@ export default function App() {
           {links}
         </nav>
       </header>
-      <main className="main">{view}</main>
+      <main className={'main' + (view.type === RecipeList ? ' main-start' : '')}>{view}</main>
     </div>
   );
 }
@@ -105,20 +105,4 @@ function useMedia(q: string) {
     return () => mq.removeEventListener('change', on);
   }, [q]);
   return m;
-}
-
-/** Kochmütze als Marke, einfarbig in Textfarbe (wie das App-Icon, ohne Fläche) */
-function ChefMark() {
-  return (
-    <svg className="nav-chef" viewBox="96 88 320 320" aria-hidden="true">
-      <g fill="currentColor">
-        <circle cx="178" cy="220" r="72" />
-        <circle cx="256" cy="178" r="86" />
-        <circle cx="334" cy="220" r="72" />
-        <rect x="166" y="214" width="180" height="114" rx="10" />
-        <rect x="166" y="346" width="180" height="46" rx="14" />
-      </g>
-      <path d="M216 262v52M296 262v52" fill="none" stroke="var(--color-background-canvas)" strokeWidth="14" strokeLinecap="round" />
-    </svg>
-  );
 }

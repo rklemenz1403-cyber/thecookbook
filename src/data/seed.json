@@ -66,7 +66,7 @@
     "text": "Nicht pürieren, eine stückige Guacamole schmeckt frischer."
    }
   ],
-  "category": "Beilagen und Soßen"
+  "category": "Soßen & Dips"
  },
  {
   "id": "bruschetta-mit-tomaten-und-basilikum",
@@ -125,7 +125,7 @@
    "Das warme Brot mit der halbierten Knoblauchzehe einreiben, die Tomatenmischung darauf verteilen und sofort servieren."
   ],
   "notes": [],
-  "category": "Snacks und Vorspeisen"
+  "category": "Vorspeise"
  },
  {
   "id": "gyoza-mit-schweinefleisch-und-chinakohl",
@@ -242,7 +242,7 @@
    "Dip aus Sojasauce, Reisessig, Sesamöl und Frühlingszwiebel anrühren und dazu reichen."
   ],
   "notes": [],
-  "category": "Snacks und Vorspeisen"
+  "category": "Vorspeise"
  },
  {
   "id": "griechische-gefuellte-weinblaetter-dolmadakia",
@@ -328,7 +328,7 @@
    "Warm oder kalt servieren, dazu passt Joghurt mit Minze."
   ],
   "notes": [],
-  "category": "Snacks und Vorspeisen"
+  "category": "Vorspeise"
  },
  {
   "id": "elsaesser-flammkuchen",
@@ -429,7 +429,7 @@
     "text": "Je dünner der Teig, desto knuspriger der Flammkuchen. Ohne Speck mit Räuchertofu zubereiten."
    }
   ],
-  "category": "Snacks und Vorspeisen"
+  "category": "Vorspeise"
  },
  {
   "id": "falafel",
@@ -532,7 +532,7 @@
     "text": "Aus dem Ofen gelingen sie auch: bei 200 °C Ober-/Unterhitze 20 bis 25 Minuten auf Backpapier, dann sind sie etwas weniger knusprig. Die rohe Masse nicht probieren."
    }
   ],
-  "category": "Snacks und Vorspeisen"
+  "category": "Vorspeise"
  },
  {
   "id": "pizzabroetchen",
@@ -607,7 +607,7 @@
     "text": "Für gefüllte Brötchen den Teig ohne Beigaben kneten, in Stücke teilen, flach drücken, je 1 bis 2 EL Füllung einschlagen und die Naht nach unten legen. Mit Ei bestreichen und bei 200 °C 20 bis 25 Minuten backen. Dazu passt Kräuterbutter oder ein frischer Salat."
    }
   ],
-  "category": "Snacks und Vorspeisen"
+  "category": "Vorspeise"
  },
  {
   "id": "kuerbissuppe-mit-ingwer",
@@ -690,7 +690,7 @@
     "text": "Ein Drittel der Brühe durch Kokosmilch ersetzen, dann wird die Suppe vegan."
    }
   ],
-  "category": "Suppen und Eintöpfe"
+  "category": "Vorspeise"
  },
  {
   "id": "franzoesische-zwiebelsuppe",
@@ -771,7 +771,7 @@
    "Etwa 8 Minuten überbacken, bis der Käse goldbraun ist. Vorsichtig herausnehmen und sofort servieren."
   ],
   "notes": [],
-  "category": "Suppen und Eintöpfe"
+  "category": "Vorspeise"
  },
  {
   "id": "pho-bo-mit-rindfleisch",
@@ -882,7 +882,7 @@
     "text": "Halb angefrorenes Fleisch lässt sich viel dünner schneiden."
    }
   ],
-  "category": "Suppen und Eintöpfe"
+  "category": "Hauptgang"
  },
  {
   "id": "pho-ga-mit-huehnchen",
@@ -988,7 +988,7 @@
     "text": "Aus einem gekauften Brathähnchen lässt sich das Fleisch in zwei Minuten abzupfen, dann entfällt das Garen der Filets."
    }
   ],
-  "category": "Suppen und Eintöpfe"
+  "category": "Hauptgang"
  },
  {
   "id": "miso-ramen-mit-hackfleisch",
@@ -1084,7 +1084,7 @@
    "Mit der Suppe aufgießen und mit Eiern, Frühlingszwiebelringen, Sesam und nach Wunsch Chilisauce servieren."
   ],
   "notes": [],
-  "category": "Suppen und Eintöpfe"
+  "category": "Hauptgang"
  },
  {
   "id": "japanische-nudelsuppe-mit-huhn",
@@ -1179,7 +1179,7 @@
     "text": "Die Nudeln getrennt zu kochen hält die Brühe klar."
    }
   ],
-  "category": "Suppen und Eintöpfe"
+  "category": "Hauptgang"
  },
  {
   "id": "bauern-eintopf",
@@ -1264,7 +1264,7 @@
    }
   ],
   "source": "https://www.chefkoch.de/rezepte/1385291243604216/Bauerntopf.html",
-  "category": "Suppen und Eintöpfe"
+  "category": "Hauptgang"
  },
  {
   "id": "gulaschsuppe",
@@ -1379,7 +1379,7 @@
     "text": "Nicht auf höchster Stufe kochen, sonst wird das Fleisch zäh. Zum Einfrieren die Kartoffeln weglassen und nach dem Auftauen frisch kochen. Im Kühlschrank hält sich die Suppe bis zu einer Woche. Dazu passt frisches Brot."
    }
   ],
-  "category": "Suppen und Eintöpfe"
+  "category": "Hauptgang"
  },
  {
   "id": "griechischer-salat",
@@ -1463,7 +1463,7 @@
     "text": "Dazu passt kross gebackenes Brot, um die Sauce aufzutunken."
    }
   ],
-  "category": "Salate"
+  "category": "Vorspeise"
  },
  {
   "id": "tomaten-mozzarella-salat",
@@ -1526,7 +1526,7 @@
     "text": "Aromatische Tomaten sind entscheidend. Das Dressing erst kurz vor dem Servieren zugeben."
    }
   ],
-  "category": "Salate"
+  "category": "Vorspeise"
  },
  {
   "id": "nudelsalat",
@@ -1631,7 +1631,7 @@
     "text": "Mit gekaufter Mayonnaise bis zu 3 Tage im Kühlschrank."
    }
   ],
-  "category": "Salate"
+  "category": "Beilage"
  },
  {
   "id": "kartoffelsalat-mit-bruehe",
@@ -1711,7 +1711,7 @@
     "text": "Der Salat soll glänzen und saftig sein, nicht trocken und nicht matschig. Zieht er nach und wird fester, helfen ein Schuss heiße Brühe und etwas Essig. Klassisch lauwarm mit Würstchen oder Fleischkäse."
    }
   ],
-  "category": "Salate"
+  "category": "Beilage"
  },
  {
   "id": "spaghetti-bolognese",
@@ -1816,7 +1816,7 @@
     "text": "In Italien gehört das Ragù eigentlich zu Tagliatelle, weil die Sauce an breiteren Nudeln besser haftet."
    }
   ],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "spaghetti-mit-speck-und-erbsen",
@@ -1885,7 +1885,7 @@
    "Nudeln und Erbsen abgießen, in die Sauce geben, Parmesan unterheben und mit Salz und Pfeffer abschmecken."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "spaghetti-carbonara",
@@ -1955,7 +1955,7 @@
     "text": "Das Original kommt ohne Sahne aus. Die Pfanne darf nicht mehr heiß sein, sonst stockt das Ei."
    }
   ],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "rigatoni-al-forno",
@@ -2045,7 +2045,7 @@
    "15 bis 20 Minuten backen, bis der Käse goldbraun ist."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "lasagne",
@@ -2187,7 +2187,7 @@
     "text": "Lasagne lässt sich gut am Vortag vorbereiten und kalt gestellt backen."
    }
   ],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "kaesespaetzle-mit-rahmsosse",
@@ -2262,7 +2262,7 @@
    "Im Ofen bei 180 °C 10 bis 15 Minuten überbacken. Mit den restlichen Röstzwiebeln und Schnittlauch servieren."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "vietnamesische-gebratene-nudeln-mit-huehnchen",
@@ -2357,7 +2357,7 @@
    "Nudeln, Sprossen und die Sauce zugeben und unter Rühren 2 bis 3 Minuten braten. Mit Frühlingszwiebeln, Koriander, Chili und Limette servieren."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "gulasch",
@@ -2462,7 +2462,7 @@
     "text": "Dazu passen Spätzle, Salzkartoffeln oder Bandnudeln."
    }
   ],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "schwarzwaelder-schweinelendchen-in-rahmsosse-mit-spaetzle",
@@ -2557,7 +2557,7 @@
    "Spätzle nach Packungsangabe garen und in Butter schwenken. Mit Sauce und Petersilie anrichten."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "chili-con-carne",
@@ -2667,7 +2667,7 @@
    "Mit einem Klecks saurer Sahne und Petersilie servieren. Dazu Reis, Brot oder Tortilla-Chips."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "gefuellte-paprika-nach-mexikanischer-art",
@@ -2772,7 +2772,7 @@
    "Etwa 40 bis 45 Minuten backen, bis die Paprika weich und der Käse goldbraun ist. Mit Koriander servieren."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "kartoffelgratin",
@@ -2841,7 +2841,7 @@
    "Käse darüberstreuen und etwa 45 Minuten backen, bis die Oberfläche goldbraun ist. Vor dem Servieren kurz ruhen lassen."
   ],
   "notes": [],
-  "category": "Beilagen und Soßen"
+  "category": "Beilage"
  },
  {
   "id": "pilzrisotto",
@@ -2930,7 +2930,7 @@
     "text": "Parmesan ist streng genommen nicht vegetarisch, weil er mit tierischem Lab hergestellt wird."
    }
   ],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "ueberbackenes-gyros-in-metaxasosse",
@@ -3020,7 +3020,7 @@
    "Etwa 20 Minuten überbacken. Dazu Pommes, Reis oder Ofenkartoffeln."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "omas-omelett-mit-apfelmus-oder-pilzrahmsosse",
@@ -3166,7 +3166,7 @@
     "text": "Die Teigmengen folgen einem Grundrezept für dünne Eierkuchen. Speck und Zwiebel werden nach dem Prinzip des Bäuerinnen-Omeletts zuerst angebraten, dann kommt der Teig darüber. Das Apfelmus hält sich abgedeckt im Kühlschrank etwa 3 Tage."
    }
   ],
-  "category": "Frühstück",
+  "category": "Hauptgang",
   "related": [
    "rahmsosse"
   ]
@@ -3273,7 +3273,7 @@
    "Seiten einschlagen und von unten fest aufrollen. Wer mag, röstet den Burrito in der Pfanne von allen Seiten kurz an."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "tacos",
@@ -3362,7 +3362,7 @@
    "Mit Salat, Hackfleisch, Salsa, Avocado, Käse und Crème fraîche füllen und sofort essen."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "fajitas",
@@ -3466,7 +3466,7 @@
    "Tortillas kurz erwärmen. Hähnchen und Gemüse mit Guacamole, saurer Sahne und Koriander anrichten, jeder füllt selbst."
   ],
   "notes": [],
-  "category": "Hauptgerichte",
+  "category": "Hauptgang",
   "related": [
    "guacamole"
   ]
@@ -3548,7 +3548,7 @@
    "Schräg in Stücke schneiden und mit einem Dip servieren."
   ],
   "notes": [],
-  "category": "Hauptgerichte",
+  "category": "Hauptgang",
   "related": [
    "guacamole"
   ]
@@ -3631,7 +3631,7 @@
    "Pitabrote aufbacken, aufschneiden und mit Salat, Tomaten, Zwiebel, Gyros und Tzatziki füllen."
   ],
   "notes": [],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "pulled-pork-burger",
@@ -3737,7 +3737,7 @@
     "text": "Das Fleisch lässt sich am Vortag garen und im Fond wieder erwärmen."
    }
   ],
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "club-sandwich",
@@ -3839,7 +3839,7 @@
    }
   ],
   "source": "https://www.einfachkochen.de/rezepte/new-york-club-sandwich-originalrezept",
-  "category": "Hauptgerichte"
+  "category": "Hauptgang"
  },
  {
   "id": "flammkuchen-toast",
@@ -3914,7 +3914,7 @@
     "text": "Für mehr Biss die Toastscheiben vor dem Belegen kurz im Toaster rösten."
    }
   ],
-  "category": "Snacks und Vorspeisen"
+  "category": "Vorspeise"
  },
  {
   "id": "grilled-cheese-sandwich",
@@ -3963,7 +3963,7 @@
     "text": "Aus dem Ofen: die gebutterten Sandwiches auf Backpapier bei 200 °C Ober-/Unterhitze etwa 10 Minuten backen, bis der Käse geschmolzen ist."
    }
   ],
-  "category": "Snacks und Vorspeisen"
+  "category": "Vorspeise"
  },
  {
   "id": "tiramisu",
@@ -4033,7 +4033,7 @@
     "text": "Die Creme enthält rohes Eigelb. Nur sehr frische Eier verwenden."
    }
   ],
-  "category": "Süßes und Gebäck"
+  "category": "Dessert"
  },
  {
   "id": "kaesekuchen",
@@ -4129,7 +4129,7 @@
    "Den Ofen ausschalten und den Kuchen 30 Minuten darin ruhen lassen, so reißt er nicht. Auskühlen lassen, am besten über Nacht kalt stellen."
   ],
   "notes": [],
-  "category": "Süßes und Gebäck"
+  "category": "Dessert"
  },
  {
   "id": "linzer-torte",
@@ -4217,7 +4217,7 @@
     "text": "Nach 1 bis 2 Tagen Ruhe schmeckt die Torte noch runder und hält sich gut verpackt mehrere Wochen."
    }
   ],
-  "category": "Süßes und Gebäck"
+  "category": "Dessert"
  },
  {
   "id": "brownies",
@@ -4288,7 +4288,7 @@
    "In der Form abkühlen lassen und in Stücke schneiden."
   ],
   "notes": [],
-  "category": "Süßes und Gebäck"
+  "category": "Dessert"
  },
  {
   "id": "buttercookies",
@@ -4368,7 +4368,7 @@
    }
   ],
   "source": "https://www.chefkoch.de/rezepte/1378031243002711/American-Cookies-wie-bei-Subway.html",
-  "category": "Süßes und Gebäck"
+  "category": "Dessert"
  },
  {
   "id": "vanillekipferl",
@@ -4438,7 +4438,7 @@
    "Noch warm vorsichtig in der Puderzucker-Vanille-Mischung wälzen."
   ],
   "notes": [],
-  "category": "Süßes und Gebäck"
+  "category": "Dessert"
  },
  {
   "id": "zimtrollen",
@@ -4529,7 +4529,7 @@
    "Puderzucker mit Milch glatt rühren und die noch warmen Rollen damit beträufeln."
   ],
   "notes": [],
-  "category": "Süßes und Gebäck"
+  "category": "Dessert"
  },
  {
   "id": "french-toast",
@@ -4608,7 +4608,7 @@
     "text": "Vegan gelingt er mit 200 ml Pflanzenmilch, püriert mit einer reifen Banane und einer Prise Salz. Herzhaft: zwei Scheiben mit Käse oder Schinken füllen, gemeinsam einlegen und braten."
    }
   ],
-  "category": "Frühstück"
+  "category": "Dessert"
  },
  {
   "id": "rahmsosse",
@@ -4676,7 +4676,7 @@
     "text": "Für eine braune Rahmsoße 30 g Butter und 30 g Mehl anschwitzen, 1 EL Tomatenmark unterrühren und mit 400 ml Rinderfond und 200 g Sahne aufgießen. Ohne Mehl lässt sich die Soße mit ½ bis 1 EL Stärke binden, die in kaltem Wasser angeführt wird. Mit Pilzen oder Kräutern wird sie zur Pilzrahmsoße."
    }
   ],
-  "category": "Beilagen und Soßen"
+  "category": "Soßen & Dips"
  },
  {
   "id": "bratensosse",
@@ -4751,7 +4751,7 @@
     "text": "Zum Verfeinern passen grüner Pfeffer, Pilze, Sahne oder Sherry. Ist die Soße zu salzig, können geschälte, klein geschnittene Kartoffeln das Salz aufnehmen; danach absieben."
    }
   ],
-  "category": "Beilagen und Soßen"
+  "category": "Soßen & Dips"
  },
  {
   "id": "sizilianische-tomatensosse",
@@ -4815,7 +4815,7 @@
     "text": "Die Soße soll frisch und leicht bleiben, nicht zur Paste eingekocht werden. Für eine cremige Note kann eine geschälte Kartoffel mitköcheln, wie es sizilianische Großmütter machen. Passt zu Pasta, Pizza und Lasagne."
    }
   ],
-  "category": "Beilagen und Soßen"
+  "category": "Soßen & Dips"
  },
  {
   "id": "knoblauchsosse",
@@ -4896,7 +4896,7 @@
     "text": "Die Soße schmeckt am besten, wenn sie einige Stunden durchzieht. Für einen milderen Geschmack den Knoblauch kurz in Olivenöl rösten, aber nicht dunkel werden lassen. Passt zu Gegrilltem, Kartoffeln, Burgern und Fladenbrot."
    }
   ],
-  "category": "Beilagen und Soßen"
+  "category": "Soßen & Dips"
  },
  {
   "id": "fruehstueck-ko-tao",
@@ -4948,6 +4948,6 @@
    "Mit Butterbrot oder aufgebackenem Kräuterbaguette servieren."
   ],
   "notes": [],
-  "category": "Frühstück"
+  "category": "Hauptgang"
  }
 ]

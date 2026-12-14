@@ -11,6 +11,5 @@
   -webkit-mask: var(--element) center / contain no-repeat;
   mask: var(--element) center / contain no-repeat;
 }
-.element-steine-klein { --element: url("../assets/elemente/steine-klein.png"); }
 .element-steine-turm { --element: url("../assets/elemente/steine-turm.png"); }
-.element-bogen-schwung { --element: url("../assets/elemente/bogen-schwung.png"); }
+.element-steine-mond { --element: url("../assets/elemente/steine-mond.png"); }

@@ -117,15 +117,6 @@ function Detail({ r }: { r: Recipe }) {
           <Icon name="back" size={18} /> Zurück
         </button>
         <div className="row gap">
-          <button
-            className={'btn btn-s ' + (r.favorite ? 'btn-icon' : 'btn-icon btn-icon-outline')}
-            onClick={() => db.recipes.update(r.id, { favorite: !r.favorite })}
-            title={r.favorite ? 'Aus Favoriten entfernen' : 'Als Favorit merken'}
-            aria-label={r.favorite ? 'Aus Favoriten entfernen' : 'Als Favorit merken'}
-            aria-pressed={!!r.favorite}
-          >
-            <Icon name="heart" filled={r.favorite} />
-          </button>
           <a className="btn btn-icon btn-icon-outline btn-s" href={`#/rezept/${encodeURIComponent(r.id)}/bearbeiten`} title="Bearbeiten" aria-label="Rezept bearbeiten">
             <Icon name="edit" />
           </a>

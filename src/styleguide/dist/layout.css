@@ -1,0 +1,314 @@
+/* style-guide 0.11.1 – automatisch erzeugt aus tokens/. Nicht von Hand ändern. */
+/* Raster und Abstände. Viel Luft: Sektionen 96–176 px, Inhalt max. 1120 px, Lesetext max. 680 px. */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.container-wide { max-width: calc(var(--container-wide) + 2 * var(--page-margin)); }
+.container-text { max-width: calc(var(--container-text) + 2 * var(--page-margin)); }
+
+.section { padding-block: var(--section-y); }
+.section-subtle { background: var(--color-background-subtle); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--stack);
+}
+.grid > * { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; } .span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; }
+  .start-2 { grid-column-start: 2; } .start-3 { grid-column-start: 3; } .start-7 { grid-column-start: 7; }
+}
+
+.stack > * + * { margin-block-start: var(--stack); }
+.stack-sm > * + * { margin-block-start: var(--space-4); }
+
+/* Kachel-Layout: fünf Kacheln füllen den ersten Bildschirm, ohne Fugen, wie ein Plakat.
+   Für Startseiten und Portfolios, einmal pro Seite. Die Kacheln ordnen sich nach der Breite
+   des Layouts selbst (Container-Abfrage), funktionieren also auch verkleinert in einem Rahmen.
+
+   <section class="kacheln" aria-label="…">
+     <div class="kacheln-raster">
+       <div class="kachel kachel-menue">Marke, <nav class="nav-kachel" …> (komponenten.css), <span class="kachel-notiz"></div>
+       <div class="kachel kachel-bild" data-theme="dark">Foto (<img>) oder Element, Eyebrow, <h1 class="kachel-titel"></div>
+       <div class="kachel kachel-papier" data-theme="light">ein Element, angeschnitten</div>
+       <a class="kachel kachel-aktion" href="…">die eine Aktion, mit Pfeil</a>
+       <div class="kachel kachel-text" data-theme="dark">Kurzbeschreibung, darunter .kachel-fuss</div>
+     </div>
+   </section>
+
+   Kleine Angaben in den Ecken: <span class="kachel-ecke oben-rechts">…</span> (oben-links, unten-links, unten-rechts).
+   Farben: Hellgrau, Dunkel, Papier, Weiß. Keine bunte Kachel: die Aktion ist ein großer Stein,
+   Orange nur als kleiner Punkt in .kachel-aktion.
+   Höhe: --kacheln-h, Standard ist der Bildschirm abzüglich der Navigation. */
+.kacheln {
+  --kacheln-h: calc(100svh - var(--kacheln-abzug, 60px));
+  container-type: inline-size;
+  container-name: kacheln;
+  font-family: var(--font-sans);
+}
+.kacheln-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "bild" "menue" "text" "aktion" "papier";
+}
+.kachel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  padding: clamp(20px, 3.2cqi, 40px);
+  overflow: hidden;
+  background: var(--color-background-canvas);
+  color: var(--color-text-primary);
+}
+.kachel-menue { grid-area: menue; justify-content: space-between; gap: var(--space-4); background: var(--color-background-subtle); }
+.kachel-bild { grid-area: bild; justify-content: flex-end; min-height: min(80svh, 560px); container-type: inline-size; }
+.kachel-papier { grid-area: papier; background: var(--color-background-paper); }
+.kachel-aktion { grid-area: aktion; align-items: center; justify-content: center; text-decoration: none; }
+.kachel-text { grid-area: text; justify-content: flex-end; gap: var(--space-6); background: var(--color-background-subtle); }
+
+@container kacheln (min-width: 560px) {
+  .kacheln-raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "bild bild" "menue text" "papier aktion";
+  }
+  .kachel { min-height: 240px; }
+  .kacheln .kachel-bild { min-height: min(80svh, 560px); }
+  .kacheln .kachel-bild .element { height: 92%; }
+}
+@container kacheln (min-width: 880px) {
+  .kacheln-raster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "menue bild bild" "papier aktion text";
+    height: max(var(--kacheln-h), 600px);
+  }
+  .kachel, .kachel-bild { min-height: 0; }
+  .kacheln .kachel-bild .element { right: -6%; top: 10%; height: 104%; }
+}
+
+/* Marke oben links */
+.kachel-marke { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: var(--font-weight-semibold); letter-spacing: -0.01em; color: inherit; text-decoration: none; }
+.kachel-marke:hover { text-decoration: none; }
+
+/* Bild-Kachel: Foto deckend, Element angeschnitten am rechten Rand, Text unten links davor. */
+.kachel-bild > img, .kachel-bild > .kachel-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kachel-bild > img + * { position: relative; }
+.kachel-bild .element { position: absolute; right: -4%; top: 6%; width: auto; height: 56%; aspect-ratio: 336 / 780; color: var(--color-text-primary); }
+.kachel-eyebrow { position: relative; margin: 0 0 var(--space-4); font-size: var(--type-caption-size); color: var(--color-text-secondary); }
+.kachel-titel {
+  position: relative;
+  max-width: 9ch;
+  margin: 0;
+  font-size: min(var(--type-plakat-size), 15cqi);
+  line-height: var(--type-plakat-line-height);
+  font-weight: var(--type-plakat-weight);
+  letter-spacing: var(--type-plakat-tracking);
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+/* Papier-Kachel: ein Element, angeschnitten. Nie hinter Text. */
+.kachel-papier .element { position: absolute; inset: 14% -12% -22% 24%; width: auto; height: auto; aspect-ratio: auto; transform: rotate(-6deg); }
+
+/* Aktions-Kachel: statt einer farbigen Fläche ein großer gefüllter Stein, wie der Primär-Button.
+   Kippt beim Zeigen leicht, der Pfeil rückt nach. Der Punkt oben links ist der einzige Akzent. */
+.kachel-aktion::before {
+  content: ""; position: absolute; left: clamp(20px, 3.2cqi, 40px); top: clamp(20px, 3.2cqi, 40px);
+  width: 11px; height: 12px;
+  background: var(--color-accent-default);
+  -webkit-mask: url("../assets/formen/punkt.png") center / contain no-repeat;
+  mask: url("../assets/formen/punkt.png") center / contain no-repeat;
+}
+.kachel-aktion::after {
+  content: ""; position: absolute; inset: 22% 12% 18%;
+  background: var(--color-action-primary);
+  -webkit-mask: url("../assets/formen/stein.png") center / 100% 100% no-repeat;
+  mask: url("../assets/formen/stein.png") center / 100% 100% no-repeat;
+  transform: rotate(-3deg);
+  transition: transform 460ms cubic-bezier(.3, 1.5, .5, 1), background 250ms ease;
+}
+.kachel-aktion:hover { text-decoration: none; }
+.kachel-aktion:hover::after { transform: rotate(1.5deg) scale(1.03); background: var(--color-action-primary-hover); }
+.kachel-aktion:active::after { transform: rotate(0deg) scale(.98); }
+.kachel-aktion:focus-visible { outline: 2px solid var(--color-accent-focus-ring); outline-offset: -6px; }
+.kachel-aktion b {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  font-size: var(--type-h4-size); line-height: 1.2; letter-spacing: var(--type-h4-tracking); font-weight: var(--font-weight-semibold);
+  color: var(--color-action-on-primary);
+}
+.kachel-aktion .icon { flex: none; width: 1em; height: 1em; transition: transform 400ms cubic-bezier(.3, 1.5, .5, 1); }
+.kachel-aktion:hover .icon { transform: translateX(5px); }
+
+/* Text-Kachel: Kurzbeschreibung, darunter eine Zeile mit Angaben. */
+.kachel-text p { margin: 0; max-width: 26ch; font-size: var(--type-h4-size); line-height: 1.3; letter-spacing: var(--type-h4-tracking); font-weight: var(--font-weight-medium); text-wrap: balance; }
+.kachel-fuss { display: flex; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border-default); font-size: var(--type-caption-size); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+
+/* Kleine Notiz unten in der Menü-Kachel */
+.kachel-notiz { font-size: var(--type-caption-size); line-height: 1.3; color: var(--color-text-secondary); }
+
+/* Ecken */
+.kachel-ecke { position: absolute; z-index: 1; font-size: var(--type-caption-size); line-height: 1.3; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.kachel-ecke, .kachel-ecke.oben-links { top: clamp(20px, 3.2cqi, 40px); left: clamp(20px, 3.2cqi, 40px); }
+.kachel-ecke.oben-rechts { left: auto; right: clamp(20px, 3.2cqi, 40px); text-align: right; }
+.kachel-ecke.unten-links { top: auto; bottom: clamp(20px, 3.2cqi, 40px); }
+.kachel-ecke.unten-rechts { top: auto; left: auto; bottom: clamp(20px, 3.2cqi, 40px); right: clamp(20px, 3.2cqi, 40px); text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kachel-aktion::after, .kachel-aktion .icon { transition: none; }
+}
+
+/* Sektion Technische Elemente: für technische Zeichnungen und Datenblätter.
+   Heller Papiergrund oder Anthrazit, sehr feines Punktraster, durchlaufende Haarlinien mit offenen
+   Fadenkreuzen an den Schnittpunkten, ein Gradbogen oben rechts und die Maßband-Skala an der Unterkante.
+   Alles Grafische liegt im Hintergrund: unter Text, Zeichnungen, Bildern und PDFs.
+   Bewegung mit dist/technik.js: Punkte reagieren leise auf den Cursor, der Gradbogen dreht sich beim
+   Scrollen und Zeigen ein paar Grad, der Schalter wechselt Hell und Dunkel. Ohne Skript bleibt alles ruhig.
+
+   <section class="technik" data-technik data-theme="light">
+     <canvas class="technik-punkte" aria-hidden="true"></canvas>
+     <div class="technik-inhalt">
+       <div class="technik-rahmen" aria-hidden="true">Linien, Fadenkreuze, Gradbogen (siehe Guide)</div>
+       Eyebrow, Titel, Lead
+       <button class="technik-schalter" type="button" role="switch" aria-checked="false">…Dunkel</button>
+       <div class="technik-zeichnungen"><figure class="technik-zeichnung"><img …></figure> ×3</div>
+     </div>
+     <svg class="technik-skala" aria-hidden="true">…</svg>
+   </section> */
+.technik {
+  --technik-abstand: clamp(16px, 3.5vw, 48px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-technik-background);
+  color: var(--color-technik-text-primary);
+}
+.technik-punkte { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.technik-inhalt {
+  position: relative;
+  z-index: 1;
+  --color-text-primary: var(--color-technik-text-primary);
+  --color-text-lead: var(--color-technik-text-lead);
+  --color-text-secondary: var(--color-technik-text-secondary);
+}
+/* Rahmen: vier 1-px-Haarlinien laufen bis an den Rand, die Fadenkreuze sitzen auf den Schnittpunkten */
+.technik-rahmen { position: absolute; inset: calc(-1 * var(--technik-abstand)); z-index: -1; pointer-events: none; color: var(--color-technik-line); }
+.technik-rahmen > i { position: absolute; background: currentColor; opacity: .12; }
+.technik-rahmen > .oben, .technik-rahmen > .unten { left: -100vw; right: -100vw; height: 1px; }
+.technik-rahmen > .oben { top: 0; }
+.technik-rahmen > .unten { bottom: 0; }
+.technik-rahmen > .links, .technik-rahmen > .rechts { top: -100vh; bottom: -100vh; width: 1px; }
+.technik-rahmen > .links { left: 0; }
+.technik-rahmen > .rechts { right: 0; }
+.technik-kreuz { position: absolute; width: 24px; height: 24px; opacity: .55; }
+.technik-kreuz.ol { top: -11.5px; left: -11.5px; }
+.technik-kreuz.or { top: -11.5px; right: -11.5px; }
+.technik-kreuz.ul { bottom: -11.5px; left: -11.5px; }
+.technik-kreuz.ur { bottom: -11.5px; right: -11.5px; }
+/* Gradbogen: Viertelkreis 0–90°, Mittelpunkt ist das Fadenkreuz oben rechts. Erst ab 760 px, damit er keinen Titel kreuzt. */
+.technik-bogen { position: absolute; top: -7.5px; right: -7.5px; width: 184px; height: 184px; overflow: visible; display: none; }
+.technik-bogen .striche { opacity: .32; }
+.technik-bogen text { fill: currentColor; opacity: .42; font-size: 9px; letter-spacing: .02em; }
+@media (min-width: 760px) { .technik-bogen { display: block; } }
+/* Maßband-Skala an der Unterkante, gespiegelt: Teilstriche alle 6 px, lang alle 60 px */
+.technik-skala { position: absolute; left: 0; bottom: 0; width: 100%; height: 24px; z-index: 0; color: var(--color-technik-line); transform: scaleY(-1); pointer-events: none; }
+/* Zeichnungen: deckende Flächen über der Grafik, drei nebeneinander */
+.technik-zeichnungen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin-top: clamp(40px, 5vw, 48px); }
+@media (max-width: 560px) { .technik-zeichnungen { grid-template-columns: minmax(0, 1fr); } }
+.technik-zeichnung { margin: 0; aspect-ratio: 3 / 4; display: grid; place-items: center; overflow: hidden; background: var(--color-technik-surface); font-size: var(--type-caption-size); color: var(--color-technik-text-secondary); }
+.technik-zeichnung img, .technik-zeichnung object, .technik-zeichnung embed { width: 100%; height: 100%; object-fit: contain; }
+/* Schalter Hell/Dunkel */
+.technik-schalter {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  min-height: 44px; margin-top: var(--space-6); padding: 0;
+  border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: var(--type-caption-size); color: var(--color-technik-text-secondary);
+}
+.technik-schalter-spur { position: relative; width: 34px; height: 20px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--color-technik-text-secondary); transition: background-color 200ms ease; }
+.technik-schalter-spur::after { content: ""; position: absolute; top: 4px; left: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-technik-text-primary); transition: transform 200ms ease; }
+.technik-schalter[aria-checked="true"] .technik-schalter-spur::after { transform: translateX(14px); }
+.technik-schalter:focus-visible { outline: 2px solid var(--color-accent-focus-ring); outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .technik-schalter-spur, .technik-schalter-spur::after { transition: none; }
+}
+
+/* Zitat, abstrakte Fassung: für Plakate, Titel und Trenner. Ergänzt das ruhige Zitat (.quote), ersetzt es nicht.
+   Eine feste Komposition, die als Ganzes mit der Breite skaliert und nie umbricht: große Wörter in
+   Source Serif 4 (Light, Black, Kursiv) gegen kleine Wörter in Inter, versetzt links und rechts,
+   eng über feinen Haarlinien. Einziger Akzent: der Schlusspunkt in Orange.
+   Jedes Wort sitzt über drei Werte in Prozent der Breite: --x (mit .rechts: --r von rechts), --y (Grundlinie), --s (Größe).
+   Der Schalter wechselt die Fläche zwischen Hell und Dunkel (dist/zitat.js, ohne Skript bleibt sie hell).
+
+   <button class="zitat-abstrakt-schalter" type="button" role="switch" aria-checked="false" aria-controls="za">
+     <span class="zitat-abstrakt-schalter-spur" aria-hidden="true"></span>Dunkel</button>
+   <figure class="zitat-abstrakt" id="za" data-theme="light">
+     <div class="zitat-abstrakt-bild">
+       <blockquote class="zitat-abstrakt-feld" style="--h:66" aria-label="ganzes Zitat">
+         <i class="zitat-abstrakt-linie" style="--y:14"></i>
+         <span class="zitat-abstrakt-wort serif" style="--s:17.5;--y:14;--x:0;font-weight:300">Design</span>
+         <span class="zitat-abstrakt-wort sans rechts" style="--s:4.4;--y:14;--r:0;font-weight:600">is not just</span>
+         …
+         <span class="zitat-abstrakt-rand" style="--y:57;--x:0">Quelle</span>
+       </blockquote>
+     </div>
+   </figure> */
+.zitat-abstrakt {
+  margin: 0;
+  padding: clamp(20px, 4vw, 48px);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-canvas);
+  color: var(--color-text-primary);
+  box-shadow: 0 0 0 1px var(--color-border-subtle);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.zitat-abstrakt-bild { container-type: inline-size; }
+.zitat-abstrakt-feld { position: relative; height: calc(var(--h, 66) * 1cqw); margin: 0; }
+.zitat-abstrakt-feld::before, .zitat-abstrakt-feld::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-border-subtle); }
+.zitat-abstrakt-feld::before { left: 0; }
+.zitat-abstrakt-feld::after { right: 0; }
+.zitat-abstrakt-linie { position: absolute; left: 0; right: 0; top: calc(var(--y) * 1cqw); height: 1px; background: var(--color-border-default); opacity: .8; }
+/* Jedes Wort ist auf Versalhöhe und Grundlinie beschnitten: Oberkante = Grundlinie minus Versalhöhe */
+.zitat-abstrakt-wort {
+  --cap: .67;
+  position: absolute;
+  top: calc((var(--y) - var(--s) * var(--cap)) * 1cqw);
+  font-size: calc(var(--s) * 1cqw);
+  line-height: 1;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.zitat-abstrakt-wort { left: calc(var(--x, 0) * 1cqw); }
+.zitat-abstrakt-wort.rechts { left: auto; right: calc(var(--r, 0) * 1cqw); }
+.zitat-abstrakt-wort.serif, .zitat-abstrakt-wort.kursiv { font-family: var(--font-serif); letter-spacing: -.035em; }
+.zitat-abstrakt-wort.kursiv { font-style: italic; letter-spacing: -.02em; }
+.zitat-abstrakt-wort.sans { --cap: .727; font-family: var(--font-sans); letter-spacing: -.01em; }
+.zitat-abstrakt-akzent { color: var(--color-accent-default); }
+.zitat-abstrakt-rand {
+  position: absolute; left: calc(var(--x, 0) * 1cqw); top: calc(var(--y) * 1cqw);
+  font-size: max(10px, 1.25cqw); line-height: 1.35; white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+.zitat-abstrakt-rand .icon { display: block; width: 1.9em; height: 1.9em; color: var(--color-text-primary); }
+.zitat-abstrakt-rand a { color: var(--color-accent-default); }
+@container (max-width: 520px) { .zitat-abstrakt-rand:not(:has(.icon)) { display: none; } }
+/* Schalter Hell/Dunkel, wie in der Sektion Technische Elemente */
+.zitat-abstrakt-schalter {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  min-height: 44px; margin: var(--space-4, 16px) 0; padding: 0;
+  border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: var(--type-caption-size); color: var(--color-text-secondary);
+}
+.zitat-abstrakt-schalter-spur { position: relative; width: 34px; height: 20px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--color-text-secondary); }
+.zitat-abstrakt-schalter-spur::after { content: ""; position: absolute; top: 4px; left: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-text-primary); transition: transform 200ms ease; }
+.zitat-abstrakt-schalter[aria-checked="true"] .zitat-abstrakt-schalter-spur::after { transform: translateX(14px); }
+.zitat-abstrakt-schalter:focus-visible { outline: 2px solid var(--color-accent-focus-ring); outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .zitat-abstrakt, .zitat-abstrakt-schalter-spur::after { transition: none; }
+}

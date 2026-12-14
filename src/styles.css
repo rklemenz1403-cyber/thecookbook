@@ -110,7 +110,7 @@ textarea { resize: vertical; line-height: 1.55; padding: var(--space-4); }
 select { appearance: none; padding-right: var(--space-8); }
 .field-col select, .add-extra select { background-size: 100% 100%; }
 
-.search { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-4) 0 var(--space-6); color: var(--muted); }
+.search { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-6) 0 var(--space-8); color: var(--muted); }
 .search input { background: none !important; min-height: 46px; padding: 0; color: var(--text); }
 .search.sm { min-height: 42px; }
 .search.sm input { min-height: 40px; }
@@ -201,18 +201,14 @@ select { appearance: none; padding-right: var(--space-8); }
 
 /* ---------- Rezeptliste ---------- */
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-12) var(--gutter); }
-@media (max-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-8) var(--space-4); } }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-12) var(--gutter); }
+@media (max-width: 520px) { .recipe-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-8) var(--space-4); } }
 /* Karte: ruhig, ohne Schatten – Foto, darunter Titel und Angaben */
 a.card { display: flex; flex-direction: column; gap: var(--space-4); padding: 0; background: none; border-radius: 0; overflow: visible; color: var(--text); }
 a.card:hover { text-decoration: none; }
 .card-img { position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; border-radius: var(--radius-lg); }
 .card-img img, .card-img .placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.2, .7, .2, 1); }
 a.card:hover .card-img img { transform: scale(1.03); }
-.card-fav {
-  position: absolute; top: var(--space-3); right: var(--space-3); width: 32px; height: 32px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--color-background-canvas); color: var(--text);
-}
 .card-body { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
 .card-body h3 { font-size: var(--type-h4-size); line-height: var(--type-h4-line-height); letter-spacing: var(--type-h4-tracking); }
 a.card:hover h3 { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -422,34 +418,6 @@ li.done .line-name, li.done .line-amt { color: var(--done); text-decoration: lin
 
 /* ---------- Kategorien und Abschnitte der Rezeptliste ---------- */
 
-/* Kategorien wie die schlichte Navigation: grau, aktiv schwarz und halbfett mit Mondpunkt */
-.cat-tabs {
-  display: flex; flex-wrap: wrap; gap: 0 var(--space-1); margin: var(--space-8) 0 0 calc(-1 * var(--space-3));
-}
-.cat-tabs button {
-  position: relative; display: inline-flex; align-items: baseline; gap: var(--space-1);
-  padding: var(--space-2) var(--space-3) var(--space-4); border: 0; background: none; cursor: pointer;
-  font-size: var(--type-body-size); color: var(--muted); white-space: nowrap; transition: color 160ms ease;
-}
-.cat-tabs button:hover { color: var(--text); }
-.cat-tabs button[aria-current] { color: var(--text); font-weight: var(--font-weight-semibold); }
-.cat-tabs button[aria-current]::after {
-  content: ""; position: absolute; left: 50%; bottom: 4px; width: 6px; height: 7px; margin-left: -3px;
-  background: currentColor;
-  -webkit-mask: url("./styleguide/assets/formen/punkt.png") center / contain no-repeat;
-  mask: url("./styleguide/assets/formen/punkt.png") center / contain no-repeat;
-}
-.cat-tabs .chip-n { font-weight: var(--font-weight-regular); }
-.cat-tabs + .chips { margin-top: var(--space-4); }
-.chips-sep { width: 1px; align-self: stretch; margin: var(--space-1) var(--space-2); background: var(--line-strong); }
-@media (max-width: 760px) {
-  .cat-tabs {
-    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    margin-inline: calc(-1 * var(--page-margin)); padding-inline: calc(var(--page-margin) - var(--space-3));
-  }
-  .cat-tabs::-webkit-scrollbar { display: none; }
-}
-
 .list-section + .list-section { margin-top: var(--space-24); }
 .list-section > h2 { margin-bottom: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--line); }
 .sec-n { font-size: var(--type-body-size); font-weight: var(--font-weight-regular); color: var(--muted); letter-spacing: 0; font-variant-numeric: tabular-nums; }
@@ -466,3 +434,26 @@ li.done .line-name, li.done .line-amt { color: var(--done); text-decoration: lin
 }
 .related a:hover { text-decoration: none; background: var(--color-background-hover); }
 .detail-head .type-eyebrow { margin-bottom: calc(-1 * var(--space-2)); }
+
+/* ---------- Startseite: Kachel-Kopf (layout.css) und Liste darunter ---------- */
+
+.main.main-start { max-width: none; padding: 0 0 var(--space-24); }
+.list-page {
+  max-width: calc(var(--container-wide) + 2 * var(--page-margin));
+  margin: 0 auto; padding: var(--space-16) var(--page-margin) 0;
+}
+.kacheln .kachel-marke .nav-chef { width: 22px; height: 22px; }
+.kacheln .kachel-titel { color: var(--color-text-primary); }
+.kacheln .kachel-eyebrow { margin-bottom: var(--space-3); }
+.nav-kachel .nav-links a { cursor: pointer; }
+.nav-kachel-n { font-size: var(--type-caption-size); font-weight: var(--font-weight-regular); color: var(--muted); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.kachel-notiz.link { font-weight: var(--font-weight-regular); }
+.kachel-fuss a { color: inherit; }
+.kachel-fuss a:hover { color: var(--text); }
+.list-page > .chips { margin-bottom: var(--space-16); }
+.list-section { scroll-margin-top: 84px; }
+/* Korrektur zu layout.css: Im dreispaltigen Kachel-Layout gilt sonst noch die Mindesthöhe
+   von 560 px aus der zweispaltigen Stufe, die Bild-Kachel ragt dann unter die nächste Reihe. */
+@container kacheln (min-width: 880px) {
+  .kacheln .kachel-bild { min-height: 0; }
+}

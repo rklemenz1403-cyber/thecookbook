@@ -1,27 +1,22 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo, useState } from 'react';
-import { Icon, RecipeThumb } from '../components';
+import { useMemo } from 'react';
+import { ChefMark, Icon, RecipeThumb } from '../components';
 import { db, setSetting, useSetting } from '../db';
-import { categoryIndex, categoryOf, CATEGORIES, CATEGORY_TAGS, isQuick, QUICK_MINUTES } from '../categories';
+import { categoryIndex, categoryOf, CATEGORIES, CATEGORY_TAGS } from '../categories';
+import { addDays, mondayOf, weekNumber } from '../dates';
 import { normalizeText } from '../ingredients';
 import type { Recipe } from '../types';
 
 export interface ListFilter {
   query: string;
   tags: string[];
-  fav: boolean;
-  quick: boolean;
-  cat: string;
 }
 
 /** Suche + Filter + Sortierung der Rezeptliste (auch für Vor/Zurück in der Detailansicht):
- *  nach Kategorie in fester Reihenfolge, darin alphabetisch. */
+ *  nach Gang in fester Reihenfolge, darin alphabetisch. */
 export function filterRecipes(recipes: Recipe[], f: ListFilter): Recipe[] {
   const words = normalizeText(f.query).split(/\s+/).filter(Boolean);
   return recipes
-    .filter((r) => !f.fav || r.favorite)
-    .filter((r) => !f.quick || isQuick(r))
-    .filter((r) => !f.cat || categoryOf(r) === f.cat)
     .filter((r) => f.tags.every((t) => r.tags.includes(t)))
     .filter((r) => {
       if (!words.length) return true;
@@ -33,24 +28,18 @@ export function filterRecipes(recipes: Recipe[], f: ListFilter): Recipe[] {
     .sort((a, b) => categoryIndex(a) - categoryIndex(b) || a.title.localeCompare(b.title, 'de'));
 }
 
-const NO_FILTER: ListFilter = { query: '', tags: [], fav: false, quick: false, cat: '' };
+const NO_FILTER: ListFilter = { query: '', tags: [] };
 
 function useListFilter(): ListFilter {
   return {
     query: useSetting<string>('list.query', ''),
     tags: useSetting<string[]>('list.tags', []),
-    fav: useSetting<boolean>('list.fav', false),
-    quick: useSetting<boolean>('list.quick', false),
-    cat: useSetting<string>('list.cat', ''),
   };
 }
 
 function resetFilter() {
   setSetting('list.tags', []);
-  setSetting('list.fav', false);
-  setSetting('list.quick', false);
   setSetting('list.query', '');
-  setSetting('list.cat', '');
 }
 
 /**
@@ -68,11 +57,12 @@ export function useListOrder(currentId: string): Recipe[] {
   }, [recipes, key, currentId]);
 }
 
+const sectionId = (cat: string) => 'gang-' + CATEGORIES.indexOf(cat as never);
+
 export default function RecipeList() {
   const recipes = useLiveQuery(() => db.recipes.toArray(), []) ?? [];
   const f = useListFilter();
   const key = JSON.stringify(f);
-  const [menu, setMenu] = useState(false);
 
   // Tag-Filter: freie Tags (z. B. Küche), ohne die alten Kategorie-Tags
   const tags = useMemo(() => {
@@ -100,100 +90,132 @@ export default function RecipeList() {
   }, [filtered]);
 
   const toggleTag = (t: string) => setSetting('list.tags', f.tags.includes(t) ? f.tags.filter((x) => x !== t) : [...f.tags, t]);
-  const filtering = f.tags.length > 0 || f.fav || f.quick || f.query || f.cat;
-  const quickCount = recipes.filter(isQuick).length;
+  const filtering = f.tags.length > 0 || f.query;
+
+  const jump = (cat: string) => {
+    if (filtering && !filtered.some((r) => categoryOf(r) === cat)) resetFilter();
+    requestAnimationFrame(() => document.getElementById(sectionId(cat))?.scrollIntoView({ behavior: 'smooth' }));
+  };
 
   return (
-    <div className="page">
-      <header className="page-head">
-        <div>
-          <h1>Rezepte</h1>
-          <p className="muted">{recipes.length} Gerichte im Kochbuch</p>
-        </div>
-        <div className="head-actions">
-          <div className="menu-wrap">
-            <button className="btn btn-primary" onClick={() => setMenu(!menu)}>
-              <Icon name="plus" size={18} /> Neues Rezept
+    <>
+      <Header recipes={recipes.length} catCount={catCount} onJump={jump} />
+
+      <div className="page list-page">
+        <div className="search">
+          <Icon name="search" size={18} />
+          <input
+            type="search"
+            placeholder="Suche nach Gericht, Zutat oder Küche …"
+            value={f.query}
+            onChange={(e) => setSetting('list.query', e.target.value)}
+            aria-label="Rezepte durchsuchen"
+          />
+          {f.query && (
+            <button className="btn btn-icon btn-icon-outline btn-xs" onClick={() => setSetting('list.query', '')} aria-label="Suche leeren">
+              <Icon name="x" size={16} />
             </button>
-            {menu && (
-              <div className="menu" onMouseLeave={() => setMenu(false)}>
-                <a href="#/neu" onClick={() => setMenu(false)}>
-                  <Icon name="edit" size={18} /> Selbst eingeben
-                </a>
-                <a href="#/import" onClick={() => setMenu(false)}>
-                  <Icon name="link" size={18} /> Aus dem Internet importieren
-                </a>
+          )}
+        </div>
+
+        <div className="chips">
+          {tags.map(([t, n]) => (
+            <button key={t} className={'chip' + (f.tags.includes(t) ? ' on' : '')} aria-pressed={f.tags.includes(t)} onClick={() => toggleTag(t)}>
+              {t} <span className="chip-n">{n}</span>
+            </button>
+          ))}
+          {filtering && (
+            <button className="chip ghost" onClick={resetFilter}>
+              Filter zurücksetzen
+            </button>
+          )}
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="empty">
+            <p>Keine Rezepte gefunden.</p>
+          </div>
+        ) : (
+          sections.map((sec) => (
+            <section key={sec.cat} id={sectionId(sec.cat)} className="list-section" aria-labelledby={sectionId(sec.cat) + '-h'}>
+              <h2 id={sectionId(sec.cat) + '-h'}>
+                {sec.cat} <span className="sec-n">{sec.items.length}</span>
+              </h2>
+              <div className="recipe-grid">
+                {sec.items.map((r) => (
+                  <Card key={r.id} r={r} />
+                ))}
               </div>
-            )}
+            </section>
+          ))
+        )}
+      </div>
+    </>
+  );
+}
+
+/** Kopf der Startseite im Kachel-Layout des Style Guides */
+function Header({ recipes, catCount, onJump }: { recipes: number; catCount: Map<string, number>; onJump: (cat: string) => void }) {
+  const monday = mondayOf(new Date());
+  const planned = useLiveQuery(() => db.plan.where('date').between(monday, addDays(monday, 6), true, true).count(), [monday]) ?? 0;
+  return (
+    <section className="kacheln" aria-label="the cookbook">
+      <div className="kacheln-raster">
+        <div className="kachel kachel-menue">
+          <a className="kachel-marke" href="#/">
+            <ChefMark />
+            the cookbook
+          </a>
+          <nav className="nav-kachel" aria-label="Gänge">
+            <span className="nav-kachel-titel">Gänge</span>
+            <div className="nav-links">
+              <ul>
+                {CATEGORIES.filter((c) => catCount.get(c)).map((c) => (
+                  <li key={c}>
+                    <a
+                      href={'#/'}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onJump(c);
+                      }}
+                    >
+                      {c} <span className="nav-kachel-n">{catCount.get(c)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+          <a className="kachel-notiz link" href="#/import">Rezept aus dem Internet importieren</a>
+        </div>
+
+        <div className="kachel kachel-bild" data-theme="dark">
+          <div className="element element-steine-turm" aria-hidden="true" />
+          <p className="kachel-eyebrow">Rezepte, Wochenplan, Einkaufsliste</p>
+          <h1 className="kachel-titel">the cookbook.</h1>
+        </div>
+
+        <div className="kachel kachel-papier" data-theme="light">
+          <div className="element element-steine-mond" aria-hidden="true" />
+        </div>
+
+        <a className="kachel kachel-aktion" href="#/neu">
+          <b>
+            Neues Rezept <Icon name="right" />
+          </b>
+        </a>
+
+        <div className="kachel kachel-text" data-theme="dark">
+          <p>Kochen planen: Rezepte in die Woche ziehen, die Einkaufsliste entsteht von selbst.</p>
+          <div className="kachel-fuss">
+            <span>{recipes} Rezepte</span>
+            <a href="#/plan">
+              KW {weekNumber(monday)}: {planned} {planned === 1 ? 'Gericht' : 'Gerichte'} geplant
+            </a>
           </div>
         </div>
-      </header>
-
-      <div className="search">
-        <Icon name="search" size={18} />
-        <input
-          type="search"
-          placeholder="Suche nach Gericht, Zutat oder Küche …"
-          value={f.query}
-          onChange={(e) => setSetting('list.query', e.target.value)}
-        />
-        {f.query && (
-          <button className="btn btn-icon btn-icon-outline btn-xs" onClick={() => setSetting('list.query', '')} aria-label="Suche leeren">
-            <Icon name="x" size={16} />
-          </button>
-        )}
       </div>
-
-      <nav className="cat-tabs" aria-label="Kategorien">
-        <button aria-current={!f.cat ? 'true' : undefined} onClick={() => setSetting('list.cat', '')}>
-          Alle
-        </button>
-        {CATEGORIES.filter((c) => catCount.get(c)).map((c) => (
-          <button key={c} aria-current={f.cat === c ? 'true' : undefined} onClick={() => setSetting('list.cat', f.cat === c ? '' : c)}>
-            {c} <span className="chip-n">{catCount.get(c)}</span>
-          </button>
-        ))}
-      </nav>
-
-      <div className="chips">
-        <button className={'chip' + (f.fav ? ' on' : '')} aria-pressed={f.fav} onClick={() => setSetting('list.fav', !f.fav)}>
-          <Icon name="heart" size={14} /> Favoriten
-        </button>
-        <button className={'chip' + (f.quick ? ' on' : '')} aria-pressed={f.quick} onClick={() => setSetting('list.quick', !f.quick)}>
-          <Icon name="clock" size={14} /> Bis {QUICK_MINUTES} Min. <span className="chip-n">{quickCount}</span>
-        </button>
-        <span className="chips-sep" aria-hidden="true" />
-        {tags.map(([t, n]) => (
-          <button key={t} className={'chip' + (f.tags.includes(t) ? ' on' : '')} aria-pressed={f.tags.includes(t)} onClick={() => toggleTag(t)}>
-            {t} <span className="chip-n">{n}</span>
-          </button>
-        ))}
-        {filtering && (
-          <button className="chip ghost" onClick={resetFilter}>
-            Filter zurücksetzen
-          </button>
-        )}
-      </div>
-
-      {filtered.length === 0 ? (
-        <div className="empty">
-          <p>Keine Rezepte gefunden.</p>
-        </div>
-      ) : (
-        sections.map((sec) => (
-          <section key={sec.cat} className="list-section" aria-labelledby={'sec-' + sec.cat}>
-            <h2 id={'sec-' + sec.cat}>
-              {sec.cat} <span className="sec-n">{sec.items.length}</span>
-            </h2>
-            <div className="grid">
-              {sec.items.map((r) => (
-                <Card key={r.id} r={r} />
-              ))}
-            </div>
-          </section>
-        ))
-      )}
-    </div>
+    </section>
   );
 }
 
@@ -207,11 +229,6 @@ function Card({ r }: { r: Recipe }) {
     >
       <div className="card-img">
         <RecipeThumb recipe={r} />
-        {r.favorite && (
-          <span className="card-fav">
-            <Icon name="heart" size={14} filled />
-          </span>
-        )}
       </div>
       <div className="card-body">
         <h3>{r.title}</h3>
