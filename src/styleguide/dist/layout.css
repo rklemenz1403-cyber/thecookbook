@@ -1,4 +1,4 @@
-/* style-guide 0.11.1 – automatisch erzeugt aus tokens/. Nicht von Hand ändern. */
+/* style-guide 0.11.2 – automatisch erzeugt aus tokens/. Nicht von Hand ändern. */
 /* Raster und Abstände. Viel Luft: Sektionen 96–176 px, Inhalt max. 1120 px, Lesetext max. 680 px. */
 .container {
   width: 100%;
@@ -89,7 +89,7 @@
     grid-template-areas: "menue bild bild" "papier aktion text";
     height: max(var(--kacheln-h), 600px);
   }
-  .kachel, .kachel-bild { min-height: 0; }
+  .kachel, .kacheln .kachel-bild { min-height: 0; }
   .kacheln .kachel-bild .element { right: -6%; top: 10%; height: 104%; }
 }
 

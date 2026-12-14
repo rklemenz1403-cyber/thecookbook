@@ -1,5 +1,5 @@
 /* Auszug aus elemente.css des Style Guides */
-/* style-guide 0.11.1 – automatisch erzeugt aus tokens/. Nicht von Hand ändern. */
+/* style-guide 0.11.2 – automatisch erzeugt aus tokens/. Nicht von Hand ändern. */
 /* Handgemachte Elemente: färben sich über currentColor, also auch im Dark Mode richtig.
    Nutzung: <div class="element element-steine-turm" role="img" aria-label="…"></div> */
 .element {

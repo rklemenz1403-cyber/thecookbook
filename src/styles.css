@@ -452,8 +452,3 @@ li.done .line-name, li.done .line-amt { color: var(--done); text-decoration: lin
 .kachel-fuss a:hover { color: var(--text); }
 .list-page > .chips { margin-bottom: var(--space-16); }
 .list-section { scroll-margin-top: 84px; }
-/* Korrektur zu layout.css: Im dreispaltigen Kachel-Layout gilt sonst noch die Mindesthöhe
-   von 560 px aus der zweispaltigen Stufe, die Bild-Kachel ragt dann unter die nächste Reihe. */
-@container kacheln (min-width: 880px) {
-  .kacheln .kachel-bild { min-height: 0; }
-}
